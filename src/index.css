@@ -1,0 +1,489 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Chivo";
+  src: url("https://static.figma.com/font/Chivo_wght__1") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Chivo";
+  src: url("https://static.figma.com/font/Chivo_wght__1") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --text: #000000;
+  --accent: #e85d00;
+  --focus: #000000;
+  --page-left: 40px;
+  --page-right: clamp(1rem, 4vw, 2rem);
+  --text-inset: 0.8rem;
+  --button-gap: 16px;
+}
+
+@layer base {
+  * {
+    min-width: 0;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--bg);
+  }
+
+  body {
+    background: rgba(255, 255, 255, 0);
+    color: var(--text);
+    font-family: "Chivo", Arial, sans-serif;
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  button,
+  input {
+    border-radius: 0;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  h1:focus-visible {
+    outline: 6px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  button:disabled {
+    opacity: 1;
+  }
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.route-line {
+  position: fixed;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 42px;
+  background: var(--accent);
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: calc(100dvh - 6.5rem);
+  flex-direction: column;
+  padding: max(4.5rem, calc(env(safe-area-inset-top) + 3rem)) var(--page-right) 0 var(--page-left);
+}
+
+main.home-screen {
+  padding-left: var(--page-left);
+}
+
+.screen-heading {
+  position: relative;
+  flex: none;
+}
+
+h1 {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 0.6rem;
+  padding-left: var(--text-inset);
+  background: rgba(255, 255, 255, 0);
+  font-size: clamp(2.1rem, 7vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.app-logo {
+  display: block;
+  width: 146px;
+  height: 27px;
+}
+
+.screen-body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--button-gap);
+  overflow: hidden;
+}
+
+.app-button {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  height: 72px;
+  min-height: 72px;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  border: 4px solid var(--accent);
+  border-radius: 0 999px 999px 0;
+  padding: 0.15rem var(--text-inset);
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  font-size: clamp(1.45rem, 5.7vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  transition:
+    border-color 1.5s ease-out,
+    background-color 1.5s ease-out,
+    color 1.5s ease-out;
+}
+
+.app-button.primary {
+  border-color: var(--accent);
+  background: transparent;
+  color: var(--text);
+}
+
+.app-button:active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #000000;
+  transition-duration: 0s;
+}
+
+.app-button.large {
+  height: 72px;
+  min-height: 72px;
+}
+
+.app-button span {
+  display: block;
+  font-size: 0.8em;
+  font-weight: 400;
+}
+
+.app-button .state-label {
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--button-gap);
+}
+
+.intro,
+.result-count,
+.player-meta,
+.elapsed,
+.playing-state,
+.empty,
+.page-position,
+.detail-copy p {
+  margin: 0;
+}
+
+.intro,
+.result-count,
+.player-meta,
+.elapsed,
+.playing-state,
+.empty,
+.page-position,
+.detail-copy,
+.search-form label {
+  padding-right: var(--text-inset);
+  padding-left: var(--text-inset);
+}
+
+.intro,
+.detail-copy,
+.empty {
+  font-size: clamp(1.35rem, 5vw, 1.75rem);
+  line-height: 1.35;
+}
+
+.page-position,
+.result-count,
+.player-meta,
+.elapsed,
+.playing-state {
+  font-size: clamp(1.2rem, 4.7vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.audio-progress {
+  position: relative;
+  width: 100%;
+  height: 1.25rem;
+  flex: none;
+  overflow: hidden;
+  border: 4px solid var(--text);
+  border-radius: 999px;
+  background: var(--bg);
+}
+
+.audio-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 500ms linear;
+}
+
+.page-position {
+  min-height: 2rem;
+  flex: none;
+  align-self: stretch;
+  overflow: hidden;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.station-list {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--button-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.station-list li {
+  position: relative;
+  height: 72px;
+  min-height: 72px;
+  flex: none;
+}
+
+.station-list li::before {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: -34px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: var(--accent);
+  border-radius: 50%;
+  content: "";
+  transform: translateY(-50%);
+}
+
+.station-list .app-button {
+  height: 72px;
+}
+
+.station-list .app-button strong,
+.station-list .app-button span {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reserved-control {
+  display: contents;
+}
+
+.control-next,
+.control-previous,
+.control-back {
+  position: fixed;
+  z-index: 4;
+  right: var(--page-right);
+  left: var(--page-left);
+  width: auto;
+}
+
+.control-back {
+  bottom: 7.25rem;
+}
+
+.control-previous {
+  bottom: calc(7.25rem + 72px + var(--button-gap));
+}
+
+.control-next {
+  bottom: calc(7.25rem + 144px + var(--button-gap) + var(--button-gap));
+}
+
+.audiobook-actions {
+  position: fixed;
+  z-index: 4;
+  right: var(--page-right);
+  bottom: calc(7.25rem + 72px + var(--button-gap));
+  left: var(--page-left);
+}
+
+.screen-body:has(.control-back) {
+  padding-bottom: calc(72px + var(--button-gap));
+}
+
+.screen-body:has(.audiobook-actions) {
+  padding-bottom: calc(216px + var(--button-gap) + var(--button-gap));
+}
+
+.screen-body:has(.control-next),
+.screen-body:has(.control-previous) {
+  padding-bottom: calc(216px + var(--button-gap) + var(--button-gap));
+}
+
+.detail-copy {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  overflow: visible;
+  font-size: 1.6rem;
+  line-height: 1.25;
+}
+
+.description {
+  display: block;
+  overflow: visible;
+}
+
+.search-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--button-gap);
+}
+
+.search-form label {
+  font-size: clamp(1.35rem, 5vw, 1.75rem);
+  font-weight: 700;
+}
+
+.search-form input {
+  width: 100%;
+  height: 72px;
+  border: 4px solid var(--text);
+  border-radius: 999px;
+  padding: 0 0.8rem;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 2rem;
+}
+
+.status-line {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.bottom-nav {
+  position: fixed;
+  z-index: 6;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  height: 6.5rem;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 0;
+  background: #000000;
+}
+
+.bottom-nav button {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.15rem;
+  border: 0;
+  border-right: 0;
+  padding: 0.35rem 0.1rem;
+  background: #000000;
+  color: #ffffff;
+  font-size: clamp(0.72rem, 3vw, 1rem);
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+}
+
+.bottom-nav button:last-child {
+  border-right: 0;
+}
+
+.bottom-nav button.active {
+  background: #000000;
+}
+
+.nav-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-height: 700px) {
+  h1 {
+    margin-bottom: 0.25rem;
+    font-size: 2rem;
+  }
+
+  .app-button {
+    min-height: 72px;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .intro {
+    display: none;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
